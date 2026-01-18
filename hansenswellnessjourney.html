@@ -1,0 +1,1034 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fueling My Wellness</title>
+
+<style>
+  @keyframes colorPulse {
+  0%,100% { filter: saturate(1); }
+  50% { filter: saturate(1.35); }
+}
+
+.bg-gradient{
+  animation:
+    drift 45s ease-in-out infinite,
+    colorPulse 12s ease-in-out infinite;
+}
+  
+  .slide-image {
+  opacity: 0;
+  transform: translateY(60px);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.slide-image.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-image.exit {
+  opacity: 0;
+  transform: translateY(60px);
+}
+  
+  #stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Make stars in the background */
+  pointer-events: none; /* Prevent stars from blocking interaction */
+  overflow: hidden;
+}
+
+/* The falling stars effect */
+.star {
+  position: absolute;
+  top: -10px;
+  width: 2px;
+  height: 2px;
+  background-color: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh); /* Fall to the bottom of the screen */
+    opacity: 0;
+  }
+}
+
+  .slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+  animation: float 4s ease-in-out infinite;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); /* Adds a subtle shadow */
+}
+
+.slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+  animation: float 4s ease-in-out infinite;
+  box-shadow: 0 0 15px rgba(255, 140, 80, 0.75); /* Soft, glowing shadow */
+}
+
+.slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+  animation: float 4s ease-in-out infinite;
+  border-radius: 15px; /* Rounded corners */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Drop shadow with rounded corners */
+}
+
+.slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+  animation: float 4s ease-in-out infinite;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2), 0 4px 10px rgba(255, 140, 80, 0.4); /* Multiple shadows */
+}
+
+  @keyframes float {
+  0% {
+    transform: translateY(0); /* Starting position */
+  }
+  50% {
+    transform: translateY(-5px); /* Move slightly up */
+  }
+  100% {
+    transform: translateY(0); /* Return to original position */
+  }
+}
+
+.slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+  animation: float 4s ease-in-out infinite; /* Apply floating animation */
+}
+
+.slide-image.active img {
+  opacity: 1; /* Fade in */
+}
+
+  .slide-image {
+  width: 100%;       /* full width of container */
+  height: 440px;     /* or whatever height you want */
+  overflow: visible;  /* ensures image doesn’t spill out */
+  border-radius: 20px; /* rounded corners */
+  position: relative;
+}
+
+.slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Keeps the image fit within the container */
+  opacity: 0; /* Start with opacity 0 */
+  transition: opacity 0.8s ease-out; /* Only transition opacity */
+}
+
+.slide-image.active img {
+  opacity: 1; /* Fade in */
+}
+
+  .slide-image img {
+  opacity: 0;
+  transform: scale(1); /* slightly smaller initially */
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Active state when in viewport */
+
+  .slide-text {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Active state when in viewport */
+.slide-text.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+  .conclusion-content {
+  font-size: 2rem; /* bigger than normal text */
+  line-height: 1.7;  /* keeps readability */
+  max-width: 800px;  /* optional: keeps it neat on wide screens */
+  margin: 0 auto;    /* center horizontally */
+}
+
+  @keyframes fadeInUp {
+  0% {opacity: 0; transform: translateY(10px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+.conclusion-content {
+  animation: fadeInUp 1.2s ease-out forwards;
+}
+
+  .conclusion-section::before {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 1px;
+  margin: 0 auto 3rem auto;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255,140,80,0.25),
+    transparent
+  );
+}
+
+  .conclusion-section {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,240,230,0.03),
+    rgba(255,240,230,0)
+  );
+}
+
+  .conclusion-section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow:
+    0 0 6px rgba(255,158,67,0.35),
+    0 0 12px rgba(255,94,58,0.2);
+}
+
+ .conclusion-section {
+  display: flex;               /* enables flexbox layout */
+  flex-direction: column;      /* stack heading + paragraph vertically */
+  justify-content: center;     /* vertically center content */
+  align-items: center;         /* horizontally center content */
+  min-height: 70vh;            /* section takes up most of viewport */
+  text-align: center;          /* center the text */
+  padding: 4rem 14vw;          /* space on smaller screens */
+  background: rgba(0,0,0,0.02); /* subtle optional background */
+}
+
+.conclusion-section h2 {
+  margin-bottom: 2rem;
+}
+
+.conclusion-section p {
+  max-width: 700px;           /* keeps paragraph readable */
+  line-height: 1.6;
+}
+
+  .fade-in {
+  opacity:0;
+  transform:translateY(20px);
+  transition: all 1s ease-out;
+}
+
+.fade-in.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+  .bg-gradient{
+  animation: drift 90s ease-in-out infinite;
+}
+
+@keyframes drift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+  section::after{
+  content:'';
+  position:absolute;
+  bottom:-5rem;
+  left:50%;
+  transform:translateX(-50%);
+  width:60%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,140,80,0.2),transparent);
+}
+
+  section:nth-of-type(odd) .image-block{ transform:translateY(30px); }
+section:nth-of-type(even) .image-block{ transform:translateY(-30px); }
+
+section.tight{ padding:8rem 14vw; }
+section.loose{ padding:16rem 14vw; }
+
+section.tint{ background:rgba(255,255,255,0.02); }
+
+.toc a:hover{
+  box-shadow:0 0 16px rgba(255,140,80,0.35);
+}
+
+  section{
+  position:relative;
+}
+
+section::after{
+  content:'';
+  position:absolute;
+  bottom:-6rem;
+  left:50%;
+  transform:translateX(-50%);
+  width:60%;
+  height:1px;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,140,80,0.25),
+    transparent
+  );
+}
+
+.scroll-cue{
+  margin-top:5rem;
+  font-size:1.4rem;
+  opacity:.5;
+  animation: scrollPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes scrollPulse{
+  0%,100%{transform:translateY(0);opacity:.4}
+  50%{transform:translateY(8px);opacity:.8}
+}
+
+.hero-intro{
+  margin-top:1.4rem;
+  font-size:1.05rem;
+  color:rgba(255,255,255,0.6);
+  font-style:italic;
+}
+
+.bg-gradient{
+  animation: drift 90s ease-in-out infinite;
+}
+
+.hero h1{
+  position:relative;
+}
+
+.hero h1::after{
+  content:'';
+  position:absolute;
+  inset:-25%;
+  background:radial-gradient(
+    circle,
+    rgba(125,211,252,0.25),
+    transparent 65%
+  );
+  filter:blur(80px);
+  z-index:-1;
+}
+
+  .hero-sub{
+  margin-top:2.5rem;
+  font-size:1.4rem;
+  color:var(--muted);
+}
+
+  #music-player{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+
+  padding:14px 18px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(14px);
+
+  box-shadow:0 20px 60px rgba(0,0,0,0.45);
+  z-index:1000;
+}
+
+#music-player button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:1.2rem;
+  cursor:pointer;
+}
+
+#track-info{
+  display:flex;
+  flex-direction:column;
+  font-size:.75rem;
+  color:#d1d1d6;
+}
+
+#track-info .label{
+  opacity:.6;
+}
+
+#volume{
+  width:90px;
+}
+
+  #scroll-progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  width:0%;
+  z-index:1000;
+
+  background:linear-gradient(
+    90deg,
+    #ffb36b,
+    #ff6a3d,
+    #ff375f
+  );
+
+  box-shadow:
+    0 0 10px rgba(255,110,60,0.45),
+    0 0 20px rgba(255,80,50,0.25);
+
+  transition: width 0.1s ease-out;
+}
+
+  section h2,
+section p{
+  text-shadow: 0 0 12px rgba(120,180,255,0.25);
+}
+
+:root{
+  --bg:#000;
+  --fg:#f5f5f7;
+  --muted:#a1a1a6;
+}
+
+.intro-name {
+  display:inline-block;
+  font-weight:700;
+  font-size:2.2rem;
+  letter-spacing:0.045em;
+
+  background:linear-gradient(120deg,#fff3e8,#ffb36b,#ff6a3d,#ffb36b,#fff3e8);
+  background-size:300% 300%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  animation:
+    gradientFlow 18s ease infinite,
+    glowPulse 8s ease-in-out infinite,
+    subtleFloat 12s ease-in-out infinite;
+
+  text-shadow:
+    0 0 5px rgba(255,140,80,0.4),
+    0 0 12px rgba(255,110,60,0.25),
+    0 4px 12px rgba(0,0,0,0.1);
+}
+
+@keyframes subtleFloat {
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-2px);}
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+/* ===== MOVING BACKGROUND GRADIENT ===== */
+
+.bg-gradient{
+  position:fixed;
+  inset:-45%;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255,120,70,0.5), transparent 45%),   /* warm orange */
+    radial-gradient(circle at 75% 20%, rgba(120,140,255,0.45), transparent 50%), /* cool indigo */
+    radial-gradient(circle at 45% 80%, rgba(90,200,255,0.45), transparent 55%);  /* cool cyan */
+  filter: blur(115px);
+  animation: drift 50s ease-in-out infinite;
+  z-index:-1;
+}
+
+@keyframes drift{
+  0%{
+    transform: translate(0%, 0%) scale(1);
+  }
+  50%{
+    transform: translate(-18%, -22%) scale(1.08);
+  }
+  100%{
+    transform: translate(0%, 0%) scale(1);
+  }
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:2rem;
+}
+
+.hero h1{
+  font-size:clamp(4.8rem,9vw,7.5rem);
+}
+
+.hero p{
+  margin-top:2.5rem;
+  font-size:1.5rem;
+  color:var(--muted);
+  max-width:860px;
+}
+
+/* ===== GRADIENT TEXT + FLOAT ===== */
+.gradient-text{
+  background:linear-gradient(120deg,#ffffff,#7dd3fc,#818cf8,#ffffff);
+  background-size:300% 300%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: gradientFlow 10s ease infinite, floatText 8s ease-in-out infinite;
+}
+
+.float-text{
+  animation: floatText 9s ease-in-out infinite;
+}
+
+@keyframes gradientFlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+@keyframes floatText{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+  100%{transform:translateY(0)}
+}
+
+/* ===== ICON TOC ===== */
+.toc{
+  position:fixed;
+  left:22px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  z-index:10;
+}
+
+.toc a{
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(14px);
+  text-decoration:none;
+  font-size:1.1rem;
+  color:#fff;
+  transition:transform .3s, background .3s;
+}
+
+.toc a:hover{
+  transform:scale(1.12);
+  background:rgba(100,210,255,.35);
+}
+
+/* ===== SECTIONS ===== */
+section{
+  min-height:100vh;
+  padding:12rem 14vw;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:5rem;
+}
+
+section:nth-of-type(even){
+  grid-template-columns:.9fr 1.1fr;
+}
+
+section h2{
+  font-size:clamp(3.6rem,5vw,5rem);
+  margin-bottom:3rem;
+}
+
+section p{
+  font-size:1.3rem;
+  line-height:2.15;
+  color:#d1d1d6;
+}
+
+/* ===== SUBTLE PARALLAX ===== */
+.image-block{
+  height:440px;
+  border-radius:36px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.25), rgba(255,255,255,.05)),
+    radial-gradient(circle at top left, rgba(100,210,255,.35), transparent 60%);
+  box-shadow:0 40px 120px rgba(0,0,0,.6);
+  transform:translateY(0);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  padding:4rem;
+  text-align:center;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:900px){
+  section{
+    grid-template-columns:1fr;
+    padding:8rem 8vw;
+  }
+  .toc{display:none}
+}
+</style>
+</head>
+
+<body>
+    <!-- Falling stars background container (place it at the very top, before all content) -->
+  <div id="stars"></div>
+
+  <div id="music-player">
+  <button id="play-btn">▶︎</button>
+  <div id="track-info">
+    <span class="label">Now Playing</span>
+    <span id="track-name">Mii Editor - Mii Maker</span>
+  </div>
+  <input id="volume" type="range" min="0" max="1" step="0.01">
+</div>
+
+  <audio id="bg-music" src="music.mp3" preload="auto"></audio>
+<div id="scroll-progress"></div>
+<div class="bg-gradient" id="bg"></div>
+
+
+<nav class="toc">
+  <a href="#about">👤</a>
+  <a href="#early">🌱</a>
+  <a href="#media">📱</a>
+  <a href="#foods">🍜</a>
+  <a href="#adventures">🧭</a>
+  <a href="#rolemodels">⭐</a>
+  <a href="#values">❤️</a>
+  <a href="#issues">🌍</a>
+  <a href="#conclusion">✔️</a>
+</nav>
+
+<div class="hero">
+  <h1 class="gradient-text">Fueling My Wellness</h1>
+
+  <p class="hero-sub">
+    How I look at food, stress, media, and daily habits that shape how I feel
+  </p>
+
+   <div class="scroll-cue">↓</div>
+</div>
+
+
+<section id="about">
+    <div class="slide-text">
+    <h2 class="gradient-text">Who I Am</h2>
+    <p class="float-text">
+      <span class="intro-name">Hi, I'm Hansen!</span><br><br>
+I believe I am a person in the process of finding balance. I am reflective and curious and interested in why I do what I do. I have a pretty active lifestyle, though it sometimes comes with irregular sleep patterns and stress from school. I like to move when it feels purposeful rather than forced, whether that’s walking, stretching, or light exercise. Stress and screen time affect my eating and sleep patterns as well as my moods. My culture and family routines have shaped how I eat, especially shared meals and comfort foods tied to home. Overall, I’m learning to listen to my body and find rhythms that work for me day by day.
+</p>
+  </div>
+  
+      <div class="slide-image">
+  <img src="food1.jpg" alt="Delicious meal">
+</div>
+</section>
+
+<section id="early">
+    <div class="slide-text">
+    <h2 class="gradient-text">Early Influences</h2>
+    <p class="float-text">Some of my earliest memories around food involve family meals and snacks focused on comfort rather than nutrition. Food often came with reward or guilt, and these messages strongly influenced me. Health classes and social media reinforced ideas about “good” and “bad” foods and acceptable body types. The food at school was boring compared to what we had at home. Over time, I noticed how these early experiences shaped my relationship with eating. I also recall that movement when I was a kid, running, biking, and playing all felt natural and fun. These experiences laid the foundation for how I look at wellness today, balancing nourishment, enjoyment, and comfort.</p>
+  </div>
+  
+      <div class="slide-image">
+  <img src="food2.jpg" alt="Delicious meal">
+</div>
+</section>
+
+<section id="media">
+    <div class="slide-text">
+    <h2 class="gradient-text">Media & Body Image</h2>
+    <p class="float-text">Social media has had a large impact on the way that I look at health and the concept of body image.  It was simple for me to compare myself to the images and videos found on social media. Recently, I have come to realize that the media is a very deceiving tool. I have been paying more attention to how I feel rather than looking at my own physical appearance. Breaks from social media have helped me realize the importance of taking care of my own physical needs. I’ve started following accounts that give more realistic and healthy wellness advice. This awareness helped me prioritize mental and physical well-being over comparison. Media is a tool, but it DOES NOT define my self-worth.</p>
+  </div>
+  
+      <div class="slide-image">
+  <img src="food3.jpg" alt="Delicious meal">
+</div>
+</section>
+
+<section id="foods">
+    <div class="slide-text">
+    <h2 class="gradient-text">Favourite Foods & Recipes</h2>
+    <p class="float-text">Some foods give me a boost of energy and help me feel comfortable. Home-cooked noodle meals are full of memories of my family and heritage. Rice bowls are easy, healthy, and complete meals. Fresh fruits and dairy are simple and healthy snacks. Soup is my go-to when I’m stressed or tired. Food is essential for my personal development as it boosts my energy, satisfies all my hunger, and is highly adaptable to my lifestyle.</p>
+  </div>
+  
+      <div class="slide-image">
+  <img src="food4.jpg" alt="Delicious meal">
+</div>
+</section>
+
+<section id="adventures">
+    <div class="slide-text">
+    <h2 class="gradient-text">Food Adventures & Trying New Things</h2>
+    <p class="float-text">This semester I tried many different types of food and kitchen techniques. For example, I learned kitchen hygiene rules, and different knife skills. Outside of class I focused on balanced meals and didn’t just survive on snacks. I read nutrition labels more carefully and tried new vegetables and ingredients. Small changes, like adding variety or eating mindfully, had a noticeable impact on my energy and mood. I also experimented with cooking methods I hadn’t tried before, like roasting and stir-frying. Trying new recipes made meals feel more exciting and engaging. I noticed that food can be both nourishing and fun when I approach it creatively. This exploration helped me feel more confident in my food choices and aware of what fuels my body best.</p>
+  </div>
+      <div class="slide-image">
+  <img src="food5.jpg" alt="Delicious meal">
+</div>
+</section>
+
+<section id="rolemodels">
+    <div class="slide-text">
+    <h2 class="gradient-text">Wellness Role Models</h2>
+    <p class="float-text">I admire people like David Laid who approach wellness realistically, focusing on both mental and physical health. They value rest and self-acceptance over perfection. What inspires me most is how they treat themselves kindly, even when life is stressful. These role models show that wellness is about balance and consistency, not extreme measures. Observing them reminds me to be patient with my own journey. They also emphasize enjoying life while making conscious, healthy choices. Learning from them encourages me to prioritize self-care and mindfulness. Ultimately, their example motivates me to develop my own sustainable wellness habits.</p>
+  </div>
+      <div class="slide-image">
+  <img src="food6.jpg" alt="Delicious meal">
+</div>
+</section>
+
+<section id="values">
+    <div class="slide-text">
+    <h2 class="gradient-text">My Food Values & Choices</h2>
+    <p class="float-text">My food practices emphasize balance, sustainability, and reducing waste. These values help me avoid becoming overly strict or anxious about eating. I try to support local farmers and make choices that are environmentally conscious. This approach was shaped both by the course and increased awareness of global food issues. Eating this way makes me feel aligned with my values while enjoying my meals. I focus on variety and nutrient density rather than restriction. This mindset keeps wellness enjoyable and manageable. Food is both nourishment and a reflection of what I care about in life.</p>
+  </div>
+      <div class="slide-image">
+  <img src="food7.jpg" alt="Delicious meal">
+</div>
+</section>
+
+<section id="issues">
+    <div class="slide-text">
+    <h2 class="gradient-text">Local and Global Food Issues</h2>
+    <p class="float-text">Not everyone has access to healthy food locally or globally. Many face barriers like cost, lack of nutritional knowledge, or limited availability. I would support causes improving access to nutritious food for disadvantaged areas because healthy food is a basic need. Learning about these issues made me more conscious of food choices and waste. It also gave me perspective on privilege and availability. Understanding these challenges inspires me to make ethical choices and advocate for better access. Small actions, like sharing knowledge or reducing waste, can contribute positively. Supporting food equity feels essential to overall wellness.</p>
+  </div>
+      <div class="slide-image">
+  <img src="food8.jpg" alt="Delicious meal">
+</div>
+</section>
+
+<section id="conclusion" class="conclusion-section">
+    <div class="slide-text">
+    <div class="conclusion-content">
+    <h2 class="gradient-text">Conclusion</h2>
+    <p class="float-text">Through this course, my understanding of wellness has expanded beyond just food and exercise. I see health as a combination of physical nourishment, mental well-being, and social and environmental factors. Moving forward, I want to emphasize balance, self-awareness, and conscious decision-making about my body. I also hope to consider environmental protection in my choices. Maintaining a healthier relationship with food is a priority, along with continuing to learn and grow. Wellness is personal and evolving, and this journey reflects that. Overall, I feel more prepared and confident in making choices that support my well-being. Each day is a step toward a sustainable, enjoyable lifestyle.</p>
+  </div>
+</section>
+
+<footer>© 2026 · Personal Wellness Portfolio</footer>
+
+<script>
+  
+  const slideImages = document.querySelectorAll('.slide-image');
+
+const imageObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        entry.target.classList.remove('exit');
+      } else {
+        entry.target.classList.remove('active');
+        entry.target.classList.add('exit');
+      }
+    });
+  },
+  {
+    threshold: 0.25
+  }
+);
+
+slideImages.forEach(img => imageObserver.observe(img));
+
+  const starContainer = document.getElementById('stars');
+
+function createStar() {
+  const star = document.createElement('div');
+  star.classList.add('star');
+
+  // Randomize position, size, and animation duration
+  const size = Math.random() * 3 + 1; // Random size between 1 and 3px
+  const left = Math.random() * 100; // Random horizontal position (0-100%)
+  const delay = Math.random() * 5; // Random delay to start animation
+
+  // Apply randomized styles
+  star.style.width = `${size}px`;
+  star.style.height = `${size}px`;
+  star.style.left = `${left}vw`;
+  star.style.animationDuration = `${Math.random() * 3 + 2}s`; // Random fall time (2 to 5 seconds)
+  star.style.animationDelay = `${delay}s`; // Random start delay
+
+  // Append star to the container
+  starContainer.appendChild(star);
+}
+
+// Create 100 stars dynamically (you can increase or decrease this number)
+for (let i = 0; i < 100; i++) {
+  createStar();
+}
+  
+  
+  const images = document.querySelectorAll('.slide-image');
+
+function handleImageZoom() {
+  const triggerBottom = window.innerHeight * 0.85; // 85% of viewport height
+
+  images.forEach(imgContainer => {
+    const elementTop = imgContainer.getBoundingClientRect().top;
+
+    if (elementTop < triggerBottom) {
+      imgContainer.classList.add('active'); // Fade in
+    } else {
+      imgContainer.classList.remove('active'); // Fade out
+    }
+  });
+}
+
+window.addEventListener('load', handleImageZoom);
+
+  const slideElements = document.querySelectorAll('.slide-text');
+
+function handleSlide() {
+  const triggerBottom = window.innerHeight * 0.85; // when 85% of the viewport
+
+  slideElements.forEach(el => {
+    const elementTop = el.getBoundingClientRect().top;
+
+    if (elementTop < triggerBottom) {
+      el.classList.add('active'); // slide in
+    } else {
+      el.classList.remove('active'); // fade out / slide back
+    }
+  });
+}
+
+window.addEventListener('scroll', handleSlide);
+window.addEventListener('load', handleSlide); // trigger on load too
+
+  const faders = document.querySelectorAll('.fade-in');
+
+const appearOptions = {
+  threshold: 0.2
+};
+
+const appearOnScroll = new IntersectionObserver((entries, observer)=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting) return;
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+  });
+}, appearOptions);
+
+faders.forEach(fader => appearOnScroll.observe(fader));
+  
+const music = document.getElementById('bg-music');
+const playBtn = document.getElementById('play-btn');
+const volume = document.getElementById('volume');
+
+let hasStarted = false;
+
+music.volume = 0.3;
+volume.value = 0.3;
+
+// Core function: ONLY starts once
+function tryStartMusic(){
+  if(hasStarted) return;
+
+  // Ensure audio is ready
+  if(music.readyState < 2){
+    music.addEventListener('canplay', tryStartMusic, { once:true });
+    return;
+  }
+
+  hasStarted = true;
+
+  music.play()
+    .then(()=>{
+      playBtn.textContent = '❚❚';
+    })
+    .catch(err=>{
+      console.log('Audio blocked:', err);
+    });
+}
+
+// Strong user gestures only
+document.addEventListener('pointerdown', tryStartMusic, { once:true });
+document.addEventListener('keydown', tryStartMusic, { once:true });
+
+// Manual control always works
+playBtn.addEventListener('click', () => {
+  if(music.paused){
+    music.play();
+    playBtn.textContent = '❚❚';
+  }else{
+    music.pause();
+    playBtn.textContent = '▶︎';
+  }
+});
+
+const progressBar = document.getElementById('scroll-progress');
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+
+  progressBar.style.width = `${progress}%`;
+});
+
+/* SUBTLE PARALLAX */
+const blocks = document.querySelectorAll('.image-block');
+window.addEventListener('scroll',()=>{
+  blocks.forEach(b=>{
+    const rect = b.getBoundingClientRect();
+    b.style.transform = `translateY(${rect.top * 0.08}px)`;
+  });
+});
+
+/* SCROLL COLOR SHIFT */
+const bg = document.getElementById('bg');
+window.addEventListener('scroll',()=>{
+  const s = window.scrollY / (document.body.scrollHeight - innerHeight);
+  bg.style.filter = `blur(115px) hue-rotate(${s * 70}deg) saturate(1.2)`;
+});
+</script>
+
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fueling My Wellness</title>
+  <style>
+    /* Overlay and button styles */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9); /* Darker background with higher opacity */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 1;
+      transition: opacity 0.5s ease-out;
+      z-index: 9999; /* Make sure it's above the content */
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none; /* Prevent interaction when hidden */
+    }
+
+    .button {
+      background-color: #ff6a3d;
+      color: white;
+      font-size: 1.5rem;
+      padding: 20px 40px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .button:hover {
+      background-color: #ff375f;
+    }
+
+    /* Content styles */
+    .content {
+      display: none; /* Initially hidden */
+      padding: 2rem;
+      background-color: #f9f9f9;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Overlay with "Click Here" button -->
+<div class="overlay" id="overlay">
+  <button class="button" id="revealButton">Click Here</button>
+</div>
+
+<!-- Main content -->
+<div class="content" id="content">
+  <h1>Welcome to Fueling My Wellness</h1>
+  <p>This is the website content that will be revealed after the overlay is dismissed.</p>
+</div>
+
+<script>
+  // Get elements
+  const overlay = document.getElementById('overlay');
+  const content = document.getElementById('content');
+  const revealButton = document.getElementById('revealButton');
+
+  // Disable scrolling by setting overflow hidden on body
+  document.body.style.overflow = 'hidden';
+
+  // Add click event to button
+  revealButton.addEventListener('click', () => {
+    // Fade out the overlay
+    overlay.classList.add('hidden');
+
+    // After the fade-out, display the content and re-enable scrolling
+    setTimeout(() => {
+      content.style.display = 'block';  // Reveal the content
+      document.body.style.overflow = 'auto'; // Re-enable scrolling
+    }, 500); // Time should match the transition duration of the overlay fade
+  });
+</script>
+
+</body>
+</html>
